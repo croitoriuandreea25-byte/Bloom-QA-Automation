@@ -69,7 +69,7 @@ python -m playwright install chromium
 pytest --base-url https://bloomcreativestudio.croitoriu-andreea25.workers.dev --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
 ```
 
-Set repository variable BLOOM_BASE_URL to the intended deployment. The expanded suite requires the latest website navigation and report layout. Record the deployed revision when possible.
+Hosted CI targets the public production site. For authorized local or staging runs, set BLOOM_BASE_URL locally; do not upload private evidence. The expanded suite requires the latest website navigation and report layout. Record the deployed revision when possible.
 
 ## Limitations and roadmap
 

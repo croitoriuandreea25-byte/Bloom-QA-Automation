@@ -18,8 +18,14 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - run: python -m pytest unit_tests -q
-      - run: mkdir -p reports && pytest --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
+      - run: mkdir -p reports && python -m pytest unit_tests -q --junitxml=reports/unit.xml
+      - if: always()
+        run: mkdir -p reports && pytest --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
+      - name: Publish sanitized dashboard evidence
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          BLOOM_REPORT_TOKEN: ${{ secrets.BLOOM_REPORT_TOKEN }}
+        run: python scripts/publish_results.py
       - uses: actions/upload-artifact@v6
         if: always()
         with:

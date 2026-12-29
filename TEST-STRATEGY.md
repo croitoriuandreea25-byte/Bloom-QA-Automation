@@ -31,7 +31,7 @@ The seven page targets are index, collection, about, portfolio, case-studies, co
 | Viewports | 320, 375, 768, 1440 px wide; 900 px high |
 | Languages | English and Romanian |
 | Runtime | Python 3.12 in CI, Ubuntu 24.04 |
-| Target | Public Worker URL or configurable BLOOM_BASE_URL repository variable |
+| Target | Public Worker URL in hosted CI; local environment overrides supported |
 | Test data | Public product identifiers and expected UI labels; no customer data |
 
 The original 33-case baseline included 28 responsive/localization cases, one catalog case, one keyboard case and three screenshot cases. The expanded suite defines **88 cases**: 35 additional page-level checks (structure, navigation/footer, language/title persistence, no-JavaScript and runtime errors), five visitor journeys, one report check and 14 all-page screenshot cases. Expanded execution results are tracked in CI. Screenshot cases capture the homepage at 375, 768 and 1440 px and all seven pages at 375 and 1440 px in both languages; they do not compare pixels against a baseline.
@@ -40,10 +40,12 @@ The original 33-case baseline included 28 responsive/localization cases, one cat
 
 - [Page object](pages/bloom.py): centralizes URL navigation, HTTP response validation and language switching.
 - [Responsibility-based test suite](tests/): pytest fixtures and parametrization, Playwright assertions and explicit expected catalog destinations.
-- [Dependencies](requirements.txt): pinned direct dependencies, including Playwright 1.51.0 and pytest 8.3.5.
+- [Dependencies](requirements.txt): pinned direct dependencies, including Playwright 1.51.0 and pytest 9.0.3.
 - [CI workflow](.github/workflows/qa.yml): push and manual dispatch, read-only repository permissions, Chromium installation, test execution and evidence upload even on failure.
 
 Keep assertions independent of implementation where practical. Prefer accessible role/name locators for user journeys, explicit expected values for business-critical data, and isolated browser contexts. Avoid fixed sleeps and retries that conceal defects.
+
+Configuration is covered by 12 separate unit cases. Dependency and reachable-history audits run in a separate workflow. Report publication runs in an isolated job and uses aggregate JUnit evidence.
 
 ## 5. Execution and evidence
 
@@ -64,10 +66,10 @@ CI publishes the `qa-evidence` artifact containing HTML report, JUnit XML and ho
 | Execution date | 29 December 2026 |
 | Collected / passed | 88 / 88 |
 | Failed | 0 |
-| Test duration | 42.96 seconds |
+| Test duration | 49.58 seconds |
 | CI conclusion | Success |
 
-[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52533578457) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
+[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52542454817) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
 
 The recorded execution is a historical observation, not a live release guarantee. The run targeted the public Worker URL; the exact deployed application commit was not established. Re-run after deployments and record the application revision alongside the automation revision when available.
 
@@ -88,7 +90,7 @@ Review typography, cover cropping, image loading, spacing, header/footer consist
 | P0 | Deployment revision traceability; post-deployment smoke checks; clean-route and navigation journeys |
 | P1 | Dedicated About content and image checks; console error coverage beyond page exceptions; external link health; axe-core WCAG 2.2 AA checks plus manual accessibility review |
 | P1 | Firefox and WebKit coverage; mobile device profiles; failure traces |
-| P2 | Approved visual baselines with deterministic screenshot comparisons; performance budgets; dependency/security checks |
+| P2 | Approved visual baselines with deterministic screenshot comparisons; performance budgets; broader security checks |
 
 Current exclusions: checkout transactions, authenticated flows, customer data, payment processing, load testing and intrusive security testing. External Gumroad destinations are asserted as URLs, not tested as purchases or availability checks. Accessibility conformance, translation accuracy and visual quality are not established by the current automated suite.
 

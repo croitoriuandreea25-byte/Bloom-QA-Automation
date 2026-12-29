@@ -9,6 +9,8 @@ jobs:
     env:
       BLOOM_ENV: production
       BLOOM_BASE_URL: https://bloomcreativestudio.croitoriu-andreea25.workers.dev
+    outputs:
+      evidence: ${{ steps.evidence.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -18,10 +20,12 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
+        id: setup_browser
       - run: mkdir -p reports && python -m pytest unit_tests -q --junitxml=reports/unit.xml
-      - if: always()
+      - if: always() && steps.setup_browser.outcome == 'success'
         run: mkdir -p reports && pytest --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
       - uses: actions/upload-artifact@v6
+        id: evidence
         if: always()
         with:
           name: qa-evidence
@@ -29,7 +33,7 @@ jobs:
           retention-days: 14
   publish:
     needs: test
-    if: always() && github.ref == 'refs/heads/main' && !cancelled()
+    if: always() && github.ref == 'refs/heads/main' && !cancelled() && needs.test.outputs.evidence != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:

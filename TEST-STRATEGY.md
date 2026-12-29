@@ -19,9 +19,9 @@ Protect the bilingual creative storefront and professional QA portfolio against 
 | A11Y-01 | Keyboard users cannot reach main content | High | One test checks first Tab focuses skip link |
 | VIS-01 | Homepage layout or presentation deteriorates | Medium | Three full-page screenshot captures for manual review |
 | NAV-01 | Pages fail to load | High | HTTP success assertion when opening each tested HTML route |
-| ABOUT-01 | Founder story, covers or calls to action regress | Medium | Existing About localization/overflow checks; dedicated content and image checks planned |
+| ABOUT-01 | Founder story, covers or calls to action regress | Medium | Existing About localization/overflow checks; dedicated CTA checks added; content and image checks planned |
 
-The seven page targets are index, collection, about, portfolio, case-studies, contact and testing. The suite currently opens their .html routes directly. Clean URLs, redirects and actual navigation clicks need additional coverage.
+The seven page targets are index, collection, about, portfolio, case-studies, contact and testing. The suite currently opens their .html routes directly. Navigation clicks are now included; clean-route and redirect coverage remains incomplete.
 
 ## 3. Test matrix
 
@@ -34,7 +34,7 @@ The seven page targets are index, collection, about, portfolio, case-studies, co
 | Target | Public Worker URL or configurable BLOOM_BASE_URL repository variable |
 | Test data | Public product identifiers and expected UI labels; no customer data |
 
-28 responsive/localization cases exercise both languages (56 page-width-language states), plus one catalog case, one keyboard case and three screenshot cases: **33 collected tests**. Screenshot cases capture the homepage at 375, 768 and 1440 px; they do not compare pixels against a baseline.
+The original 33-case baseline included 28 responsive/localization cases, one catalog case, one keyboard case and three screenshot cases. The expanded suite defines **88 cases**: 35 additional page-level checks (structure, navigation/footer, language/title persistence, no-JavaScript and runtime errors), five visitor journeys, one report check and 14 all-page screenshot cases. Expanded execution results are tracked in CI. Screenshot cases capture the homepage at 375, 768 and 1440 px and all seven pages at 375 and 1440 px in both languages; they do not compare pixels against a baseline.
 
 ## 4. Automation design
 
@@ -86,7 +86,7 @@ Review typography, cover cropping, image loading, spacing, header/footer consist
 | Priority | Planned improvement |
 | --- | --- |
 | P0 | Deployment revision traceability; post-deployment smoke checks; clean-route and navigation journeys |
-| P1 | Dedicated About content/CTA and image checks; console errors; external link health; axe-core WCAG 2.2 AA checks plus manual accessibility review |
+| P1 | Dedicated About content and image checks; console error coverage beyond page exceptions; external link health; axe-core WCAG 2.2 AA checks plus manual accessibility review |
 | P1 | Firefox and WebKit coverage; mobile device profiles; failure traces |
 | P2 | Approved visual baselines with deterministic screenshot comparisons; performance budgets; dependency/security checks |
 

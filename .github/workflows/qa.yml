@@ -1,0 +1,26 @@
+name: Browser QA
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TARGET: ${{ vars.BLOOM_BASE_URL || 'https://bloomcreativestudio.croitoriu-andreea25.workers.dev' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: mkdir -p reports && pytest --base-url "$TARGET" --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-evidence
+          path: reports/
+          retention-days: 14

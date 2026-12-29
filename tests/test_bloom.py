@@ -62,7 +62,7 @@ def test_navigation_and_footer(bloom, name):
     bloom.open(name)
     page = bloom.page
     for target in PAGES:
-        expect(page.locator(f'nav a[href="{target}.html"]')).to_have_count(1)
+        expect(page.locator(f'nav div a[href="{target}.html"]')).to_have_count(1)
     expect(page.locator('footer a[href="testing.html"]')).to_have_count(1)
     page.locator('nav a[href="testing.html"]').click()
     expect(page.locator("h1")).to_contain_text("Quality")

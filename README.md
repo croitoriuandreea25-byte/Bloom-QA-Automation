@@ -38,7 +38,9 @@ CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 da
 
 ```text
 pages/bloom.py           Page object
-tests/test_bloom.py      Parametrized regression suite
+tests/conftest.py        Shared browser fixture
+tests/constants.py       Shared routes
+tests/test_*.py          Responsibility-based test classes
 pytest.ini               Test discovery
 requirements.txt         Pinned dependencies
 .github/workflows/qa.yml CI and evidence
@@ -58,3 +60,18 @@ Set repository variable BLOOM_BASE_URL to the intended deployment. The expanded 
 ## Limitations and roadmap
 
 Full WCAG audit, external link availability, Firefox/WebKit, visual comparison, performance and automatic public reporting remain planned. No checkout transactions, customer data or private application source are included. A passing run does not establish visual approval or full accessibility.
+
+## Test responsibilities
+
+| Module | Responsibility | Cases |
+| --- | --- | ---: |
+| [TestLocalization](tests/test_localization.py) | Language switching, responsive layout and persistence. | 35 |
+| [TestCatalog](tests/test_catalog.py) | Product discovery and expected purchase destinations. | 1 |
+| [TestKeyboardAccess](tests/test_accessibility.py) | Basic keyboard access; not a full WCAG audit. | 1 |
+| [TestPageStructure](tests/test_structure.py) | Semantic page structure and unique identifiers. | 7 |
+| [TestNavigation](tests/test_navigation.py) | Shared menu, footer and visitor journeys. | 12 |
+| [TestResilience](tests/test_resilience.py) | Graceful fallback and uncaught JavaScript errors. | 14 |
+| [TestQualityReporting](tests/test_reporting.py) | Readable historical QA evidence. | 1 |
+| [TestVisualEvidence](tests/test_visual_evidence.py) | Screenshot capture for manual review, not visual comparison. | 17 |
+
+Each test has a purpose docstring. Run a focused area with `pytest tests/test_navigation.py --base-url YOUR_URL`. The refactor preserves 88 defined cases; CI must verify collection and execution.

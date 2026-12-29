@@ -39,7 +39,7 @@ The original 33-case baseline included 28 responsive/localization cases, one cat
 ## 4. Automation design
 
 - [Page object](pages/bloom.py): centralizes URL navigation, HTTP response validation and language switching.
-- [Test suite](tests/test_bloom.py): pytest fixtures and parametrization, Playwright assertions and explicit expected catalog destinations.
+- [Responsibility-based test suite](tests/): pytest fixtures and parametrization, Playwright assertions and explicit expected catalog destinations.
 - [Dependencies](requirements.txt): pinned direct dependencies, including Playwright 1.51.0 and pytest 8.3.5.
 - [CI workflow](.github/workflows/qa.yml): push and manual dispatch, read-only repository permissions, Chromium installation, test execution and evidence upload even on failure.
 

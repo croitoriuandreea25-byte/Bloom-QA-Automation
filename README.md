@@ -30,7 +30,7 @@ The expanded suite captures 28 additional screenshots across two languages and t
 
 ## Execution evidence
 
-Last verified completed baseline: **33/33 passed in 12.05 seconds**, 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52529354781)). The expanded 88-case suite has been committed; its result must be read from [the expanded run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52531356346). Defined cases are not necessarily passed cases.
+Latest verified completed run: **87/88 passed, 1 failed, 98.86%, 40.99 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52531941577)). The reporting locator matched two sections; the correction requires a new run against the updated deployment.
 
 CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 days. Downloads may require GitHub access.
 
@@ -71,7 +71,7 @@ Full WCAG audit, external link availability, Firefox/WebKit, visual comparison, 
 | [TestPageStructure](tests/test_structure.py) | Semantic page structure and unique identifiers. | 7 |
 | [TestNavigation](tests/test_navigation.py) | Shared menu, footer and visitor journeys. | 12 |
 | [TestResilience](tests/test_resilience.py) | Graceful fallback and uncaught JavaScript errors. | 14 |
-| [TestQualityReporting](tests/test_reporting.py) | Readable historical QA evidence. | 1 |
+| [TestQualityReporting](tests/test_reporting.py) | Consistent current QA evidence. | 1 |
 | [TestVisualEvidence](tests/test_visual_evidence.py) | Screenshot capture for manual review, not visual comparison. | 17 |
 
 Each test has a purpose docstring. Run a focused area with `pytest tests/test_navigation.py --base-url YOUR_URL`. The refactor preserves 88 defined cases; CI must verify collection and execution.

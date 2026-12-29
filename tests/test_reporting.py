@@ -1,19 +1,19 @@
-"""Readable historical QA evidence."""
-import pytest
+"""Validate the latest quality dashboard and its bilingual presentation."""
 from playwright.sync_api import expect
-from tests.constants import PAGES
-
 
 class TestQualityReporting:
-    """Readable historical QA evidence."""
+    """Verify that published quality evidence is coherent and accessible."""
 
     def test_quality_report(self, bloom):
-        """Verify historical report content and Romanian translation."""
+        """Verify unique report, consistent totals, eight responsibility groups and translation."""
         bloom.open("testing")
-        report = bloom.page.locator(".qa-report")
+        report = bloom.page.locator("#latest-report")
+        expect(report).to_have_count(1)
         expect(report).to_be_visible()
-        expect(report).to_contain_text("33/33")
-        expect(report).to_contain_text("Historical baseline")
-        expect(report.locator(".report-check")).to_have_count(4)
+        values = report.locator(".report-stat strong").all_text_contents()
+        total, passed, failed = map(int, values[:3])
+        assert total == 88 and passed + failed == total
+        assert abs(float(values[3].rstrip("%")) - 100 * passed / total) < 0.01
+        expect(report.locator(".report-check")).to_have_count(8)
         bloom.switch_language()
-        expect(report).to_contain_text("Raport de calitate")
+        expect(report.locator("#report-title")).to_have_text("Ultimul raport de calitate verificat")

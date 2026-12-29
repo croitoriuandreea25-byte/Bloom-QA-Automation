@@ -6,6 +6,10 @@ Independent quality engineering portfolio by Andreea Alexandru. Python, Playwrig
 
 [Website](https://bloomcreativestudio.croitoriu-andreea25.workers.dev) · [Quality dashboard](https://bloomcreativestudio.croitoriu-andreea25.workers.dev/testing) · [Test strategy](TEST-STRATEGY.md) · [CI history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
 
+## Zero to Hero documentation
+
+Start with the [complete learning path](docs/README.md), from installation and first test through architecture, coverage, extension, CI, troubleshooting and senior engineering decisions. The guide distinguishes implemented capabilities from proposed exercises.
+
 ## Coverage
 
 **88 defined cases**, seven pages, four viewport widths, two languages, Chromium.

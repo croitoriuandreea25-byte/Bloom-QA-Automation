@@ -37,6 +37,11 @@ def main():
         req = urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None, method=method, headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"})
         with urllib.request.urlopen(req, timeout=30) as res:
             return json.load(res)
+    try:
+        request("GET", "https://api.github.com/repos/croitoriuandreea25-byte/BloomCreativeStudio")
+        request("GET", "https://api.github.com/repos/croitoriuandreea25-byte/BloomCreativeStudio/branches/v6-redesign")
+    except urllib.error.HTTPError as exc:
+        raise SystemExit(f"Publisher access check failed (HTTP {exc.code}). Verify BLOOM_REPORT_TOKEN repository selection, Contents read/write permission, and expiration.") from None
     b, u = summarize("reports/junit.xml"), summarize("reports/unit.xml")
     target = urlsplit(os.environ.get("BLOOM_BASE_URL",""))
     safe_target = target.scheme + "://" + (target.hostname or "") + (":" + str(target.port) if target.port else "")
@@ -58,6 +63,8 @@ def main():
             request("PUT",endpoint,payload)
             return
         except urllib.error.HTTPError as exc:
+            if exc.code in (403,404):
+                raise SystemExit(f"Report write denied (HTTP {exc.code}). Verify Contents read/write permission on BloomCreativeStudio and branch restrictions.") from None
             if exc.code not in (409,422): raise
     raise RuntimeError("Concurrent publication could not be resolved")
 

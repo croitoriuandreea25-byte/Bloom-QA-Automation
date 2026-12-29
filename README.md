@@ -51,6 +51,10 @@ requirements.txt         Pinned dependencies
 TEST-STRATEGY.md         Risk-based strategy
 ```
 
+## Configuration
+
+Typed settings resolve CLI overrides, BLOOM_* environment variables and JSON profiles. See [configuration guide](docs/09-configuration.md). Run 12 configuration unit cases separately with `python -m pytest unit_tests -q`; browser coverage remains 88 cases.
+
 ## Run locally
 
 ```sh

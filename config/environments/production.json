@@ -1,0 +1,6 @@
+{
+  "base_url": "https://bloomcreativestudio.croitoriu-andreea25.workers.dev",
+  "browser": "chromium",
+  "headless": true,
+  "timeout_ms": 30000
+}

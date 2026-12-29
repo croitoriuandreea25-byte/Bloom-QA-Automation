@@ -7,7 +7,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      TARGET: ${{ vars.BLOOM_BASE_URL || 'https://bloomcreativestudio.croitoriu-andreea25.workers.dev' }}
+      BLOOM_ENV: production
+      BLOOM_BASE_URL: ${{ vars.BLOOM_BASE_URL || 'https://bloomcreativestudio.croitoriu-andreea25.workers.dev' }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -17,7 +18,8 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - run: mkdir -p reports && pytest --base-url "$TARGET" --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
+      - run: python -m pytest unit_tests -q
+      - run: mkdir -p reports && pytest --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -1,0 +1,6 @@
+{
+  "base_url": "http://localhost:8000",
+  "browser": "chromium",
+  "headless": true,
+  "timeout_ms": 30000
+}

@@ -11,8 +11,8 @@ A practical learning path and engineering reference. Start with no framework kno
 | 05 | [Extend the framework](05-extending.md) | Add maintainable regression tests |
 | 06 | [CI and reporting](06-ci-reporting.md) | Interpret execution evidence |
 | 07 | [Troubleshooting](07-troubleshooting.md) | Diagnose failures systematically |
-| 08 | [Senior engineering decisions](08-engineering-decisions.md) | Discuss trade-offs and roadmap |
-
-| 09 | [Configuration management](09-configuration.md) | Resolve environment-specific settings |
+| 08 | [Senior engineering decisions](08-engineering-decisions.md) | Discuss trade-offs and roadmap | 
+| 09 | [Configuration management](09-configuration.md) | Resolve environment-specific settings | 
+| 10 | [Automatic reporting](10-automatic-reporting.md) | Publish aggregate execution evidence |
 
 See the [test strategy](../TEST-STRATEGY.md) for release gates and [README](../README.md) for the project overview. Examples are learning exercises unless explicitly identified as existing tests.

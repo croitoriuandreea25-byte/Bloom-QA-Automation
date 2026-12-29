@@ -1,0 +1,21 @@
+name: Release security audit
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt
+      - name: Scan tracked history for credential patterns
+        if: always()
+        run: |
+          python scripts/audit_history.py

@@ -34,9 +34,11 @@ The expanded suite captures 28 additional screenshots across two languages and t
 
 ## Execution evidence
 
-Latest verified completed run: **88/88 passed, 0 failed, 100%, 42.96 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52533578457)). Target: public Worker URL; exact deployed revision not recorded.
+Latest verified completed run: **88/88 passed, 0 failed, 100%, 49.58 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52542454817)). Target: public Worker URL; exact deployed revision not recorded.
 
 CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 days. Downloads may require GitHub access.
+
+Automatic aggregate reporting is implemented; see [publication guide](docs/10-automatic-reporting.md). Configuration tests: 12/12 passed in the same recorded run.
 
 ## Architecture
 
@@ -45,6 +47,10 @@ pages/bloom.py           Page object
 tests/conftest.py        Shared browser fixture
 tests/constants.py       Shared routes
 tests/test_*.py          Responsibility-based test classes
+config/settings.py       Typed environment configuration
+config/environments/     JSON environment profiles
+unit_tests/              Configuration tests
+scripts/publish_results.py Aggregate report publisher
 pytest.ini               Test discovery
 requirements.txt         Pinned dependencies
 .github/workflows/qa.yml CI and evidence
@@ -67,7 +73,7 @@ Set repository variable BLOOM_BASE_URL to the intended deployment. The expanded 
 
 ## Limitations and roadmap
 
-Full WCAG audit, external link availability, Firefox/WebKit, visual comparison, performance and automatic public reporting remain planned. No checkout transactions, customer data or private application source are included. A passing run does not establish visual approval or full accessibility.
+Full WCAG audit, external link availability, Firefox/WebKit, visual comparison, performance remain planned. No checkout transactions, customer data or private application source are included. A passing run does not establish visual approval or full accessibility.
 
 ## Test responsibilities
 

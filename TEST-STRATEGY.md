@@ -55,21 +55,21 @@ python -m playwright install chromium
 pytest --base-url https://bloomcreativestudio.croitoriu-andreea25.workers.dev --html=reports/index.html --self-contained-html --junitxml=reports/junit.xml
 ```
 
-CI publishes the `qa-evidence` artifact containing HTML report, JUnit XML and homepage screenshots, with 14-day retention. Artifact downloads may require GitHub sign-in.
+CI publishes the `qa-evidence` artifact containing HTML report, JUnit XML and homepage and all-page screenshots, with 14-day retention. Artifact downloads may require GitHub sign-in.
 
-### Verified baseline
+### Latest verified execution
 
 | Metric | Result |
 | --- | --- |
 | Execution date | 29 December 2026 |
-| Collected / passed | 33 / 33 |
+| Collected / passed | 88 / 88 |
 | Failed | 0 |
-| Test duration | 14.51 seconds |
+| Test duration | 42.96 seconds |
 | CI conclusion | Success |
 
-[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52527489245) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
+[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52533578457) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
 
-The baseline is a historical observation, not a live release guarantee. The run targeted the public Worker URL; the exact deployed application commit was not established. Re-run after deployments and record the application revision alongside the automation revision when available.
+The recorded execution is a historical observation, not a live release guarantee. The run targeted the public Worker URL; the exact deployed application commit was not established. Re-run after deployments and record the application revision alongside the automation revision when available.
 
 ## 6. Release criteria and defect management
 

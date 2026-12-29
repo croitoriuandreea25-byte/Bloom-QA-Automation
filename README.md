@@ -30,7 +30,7 @@ The expanded suite captures 28 additional screenshots across two languages and t
 
 ## Execution evidence
 
-Latest verified completed run: **87/88 passed, 1 failed, 98.86%, 40.99 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52531941577)). The reporting locator matched two sections; the correction requires a new run against the updated deployment.
+Latest verified completed run: **88/88 passed, 0 failed, 100%, 42.96 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52533578457)). Target: public Worker URL; exact deployed revision not recorded.
 
 CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 days. Downloads may require GitHub access.
 
@@ -74,4 +74,4 @@ Full WCAG audit, external link availability, Firefox/WebKit, visual comparison, 
 | [TestQualityReporting](tests/test_reporting.py) | Consistent current QA evidence. | 1 |
 | [TestVisualEvidence](tests/test_visual_evidence.py) | Screenshot capture for manual review, not visual comparison. | 17 |
 
-Each test has a purpose docstring. Run a focused area with `pytest tests/test_navigation.py --base-url YOUR_URL`. The refactor preserves 88 defined cases; CI must verify collection and execution.
+Each test has a purpose docstring. Run a focused area with `pytest tests/test_navigation.py --base-url YOUR_URL`. The refactored suite collected and passed all 88 cases in the recorded run.

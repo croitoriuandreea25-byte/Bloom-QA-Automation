@@ -34,7 +34,7 @@ The expanded suite captures 28 additional screenshots across two languages and t
 
 ## Execution evidence
 
-Latest verified completed run: **88/88 passed, 0 failed, 100%, 49.58 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52542454817)). Target: public Worker URL; exact deployed revision not recorded.
+Latest verified completed run: **88/88 passed, 0 failed, 100%, 49.61 seconds** on 29 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52545229692)). Target: public Worker URL; exact deployed revision not recorded.
 
 CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 days. Downloads may require GitHub access.
 

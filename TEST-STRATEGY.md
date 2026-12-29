@@ -66,10 +66,10 @@ CI publishes the `qa-evidence` artifact containing HTML report, JUnit XML and ho
 | Execution date | 29 December 2026 |
 | Collected / passed | 88 / 88 |
 | Failed | 0 |
-| Test duration | 49.58 seconds |
+| Test duration | 49.61 seconds |
 | CI conclusion | Success |
 
-[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52542454817) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
+[Verified run and artifacts](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52545229692) · [Current execution history](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions)
 
 The recorded execution is a historical observation, not a live release guarantee. The run targeted the public Worker URL; the exact deployed application commit was not established. Re-run after deployments and record the application revision alongside the automation revision when available.
 

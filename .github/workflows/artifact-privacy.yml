@@ -1,0 +1,17 @@
+name: Historical artifact privacy audit
+on: [workflow_dispatch, push]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Scan retained artifact archives without publishing their contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/audit_artifacts.py

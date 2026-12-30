@@ -30,8 +30,7 @@ def summarize(path):
 def main():
     token = os.environ.get("BLOOM_REPORT_TOKEN")
     if not token:
-        print("::warning::BLOOM_REPORT_TOKEN missing; dashboard publication skipped")
-        return
+        raise SystemExit("BLOOM_REPORT_TOKEN missing; dashboard publication failed")
     endpoint = "https://api.github.com/repos/croitoriuandreea25-byte/BloomCreativeStudio/contents/qa-results.json"
     def request(method, url, payload=None):
         req = urllib.request.Request(url, data=json.dumps(payload).encode() if payload else None, method=method, headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","Content-Type":"application/json"})
@@ -45,7 +44,7 @@ def main():
     b, u = summarize("reports/junit.xml"), summarize("reports/unit.xml")
     target = urlsplit(os.environ.get("BLOOM_BASE_URL",""))
     safe_target = target.scheme + "://" + (target.hostname or "") + (":" + str(target.port) if target.port else "")
-    run = dict(id=int(os.environ["GITHUB_RUN_ID"]), number=int(os.environ["GITHUB_RUN_NUMBER"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]), timestamp=datetime.now(timezone.utc).isoformat(timespec="seconds"), sha=os.environ["GITHUB_SHA"], target=safe_target, browser=b, unit=u, status="incomplete" if not b["total"] or not u["total"] else "failed" if b["failed"] or u["failed"] else "completed")
+    run = dict(id=int(os.environ["GITHUB_RUN_ID"]), number=int(os.environ["GITHUB_RUN_NUMBER"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]), timestamp=datetime.now(timezone.utc).isoformat(timespec="seconds"), sha=os.environ["GITHUB_SHA"], target=safe_target, browser=b, unit=u, status="incomplete" if b["total"] != 88 or u["total"] != 12 or b["skipped"] or u["skipped"] else "failed" if b["failed"] or u["failed"] else "completed")
     for _ in range(4):
         sha = None
         try:

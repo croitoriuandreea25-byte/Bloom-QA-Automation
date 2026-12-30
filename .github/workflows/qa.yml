@@ -1,5 +1,5 @@
 name: Browser QA
-on: [push, workflow_dispatch]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -33,7 +33,7 @@ jobs:
           retention-days: 14
   publish:
     needs: test
-    if: always() && github.ref == 'refs/heads/main' && !cancelled() && needs.test.outputs.evidence != ''
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !cancelled() && needs.test.outputs.evidence != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     env:

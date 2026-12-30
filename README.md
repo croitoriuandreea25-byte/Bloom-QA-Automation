@@ -68,7 +68,7 @@ The expanded suite captures 28 additional screenshots across two languages and t
 
 ## Execution evidence
 
-Verified cross-repository baseline: **88/88 passed, 0 failed, 100%, 53.58 seconds** on 30 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52685622012)). Target: public Worker URL; exact deployed revision not recorded.
+Verified cross-repository baseline: **88/88 passed, 0 failed, 100%, 40.05 seconds** on 30 December 2026 ([run](https://github.com/croitoriuandreea25-byte/Bloom-QA-Automation/actions/runs/52686409072)). Target: public Worker URL; exact deployed revision not recorded.
 
 CI uploads HTML, JUnit XML and screenshots in the qa-evidence artifact for 14 days. Downloads may require GitHub access.
 
@@ -133,6 +133,10 @@ Each test has a purpose docstring. Run a focused area with `pytest tests/test_na
 The test job runs configuration and browser tests and uploads evidence. A separate publication job receives the restricted cross-repository secret and publishes aggregate JUnit results only. The [release security audit](.github/workflows/release-audit.yml) checks Python dependencies and common credential patterns in reachable Git history. These checks do not constitute a comprehensive security assessment.
 
 [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release readiness](docs/11-release-readiness.md)
+
+## Publication and security boundaries
+
+Public contributions run unprivileged tests on pull requests; the report publisher runs only on trusted main-branch push or manual dispatch. Historical screenshots and logs must be approved or removed before changing visibility. The automated credential scans are pattern-based, not proof of absence of private data. See [release readiness](docs/11-release-readiness.md).
 
 ## Website release integration
 
